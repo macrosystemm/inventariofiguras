@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#007934">
+<title>Inventario de Figuras · Alumbrado Navideño</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
+<style>
+  html, body { margin: 0; height: 100%; background: #f3f5f2; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  #app { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+  #cargando { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+    background: linear-gradient(160deg, #00542a, #007934 60%, #0a8f45); color: #fff; transition: opacity .4s; z-index: 2; }
+  #cargando.listo { opacity: 0; pointer-events: none; }
+  #cargando .logo { font-size: 54px; animation: latido 1.4s ease-in-out infinite; }
+  #cargando b { font-size: 20px; letter-spacing: .3px; }
+  #cargando span { opacity: .8; font-size: 14px; }
+  @keyframes latido { 50% { transform: scale(1.12); } }
+  #aviso { max-width: 620px; margin: 60px auto; padding: 28px; background: #fff; border-radius: 14px; border-left: 6px solid #007934; box-shadow: 0 6px 24px rgba(0,0,0,.08); line-height: 1.5; }
+  #aviso code { background: #eef4ef; padding: 2px 6px; border-radius: 5px; }
+</style>
+</head>
+<body>
+<script>
+  /* =================================================================
+   *  👇 PEGUE AQUÍ EL ENLACE DE SU SISTEMA (el que termina en /exec)
+   * ================================================================= */
+  const ENLACE = 'https://script.google.com/macros/s/AKfycbwD0ywT93el9TdMRsUybkCMzuy8AOekhrWjYeclTQFjmbUhRKG8Kz5EJ3a6lr1KCIYdEA/exec';
+  /* ================================================================= */
+
+  (function () {
+    const ok = /^https:\/\/script\.google\.com\/.+\/exec$/.test(ENLACE.trim());
+    if (!ok) {
+      document.body.innerHTML = '<div id="aviso"><h2>🎄 Falta un paso</h2><p>Abra el archivo <code>index.html</code> en GitHub, haga clic en el lápiz ✏️ y '
+        + 'reemplace <code>PEGUE_AQUI_SU_ENLACE</code> por el enlace de su sistema, el que termina en <code>/exec</code> '
+        + '(en la hoja: <b>🎄 Inventario › Ver dirección del sistema</b>).</p><p>Guarde con <b>Commit changes</b> y espere un minuto.</p></div>';
+      return;
+    }
+    // pasa los parámetros de esta página (por ejemplo ?fig=12 de los QR) y la dirección del portal para que los QR apunten aquí
+    const aqui = location.origin + location.pathname;
+    const qs = new URLSearchParams(location.search); qs.set('portal', aqui);
+    document.body.insertAdjacentHTML('beforeend',
+      '<div id="cargando"><div class="logo">🎄</div><b>Inventario de Figuras</b><span>Alumbrado Navideño · cargando…</span></div>'
+      + '<iframe id="app" title="Inventario de Figuras" allow="camera; clipboard-read; clipboard-write; fullscreen; downloads" '
+      + 'src="' + ENLACE.trim() + '?' + qs.toString() + '"></iframe>');
+    const quitar = () => document.getElementById('cargando').classList.add('listo');
+    document.getElementById('app').addEventListener('load', () => setTimeout(quitar, 600));
+    setTimeout(quitar, 12000);   // por si el navegador no avisa la carga
+  })();
+</script>
+</body>
+</html>
